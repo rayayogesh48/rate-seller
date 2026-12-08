@@ -89,7 +89,7 @@ function Tile({ photo, onRemove, onRetry }: { photo: Photo; onRemove: () => void
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.15 } }}
       transition={{ duration: 0.25, ease: EASE_OUT }}
-      className="relative size-[116px] overflow-hidden rounded-xl"
+      className="relative aspect-square w-full overflow-hidden rounded-xl"
     >
       {photo.status === "error" ? (
         <div className="flex size-full flex-col items-center justify-center gap-1 rounded-xl border-[1.5px] border-danger bg-[#FFF5F5] text-xs font-semibold">
@@ -116,7 +116,7 @@ function Tile({ photo, onRemove, onRetry }: { photo: Photo; onRemove: () => void
           {photo.status === "uploading" && (
             <div className="absolute inset-0 grid place-items-center bg-black/45" role="progressbar" aria-label={`Uploading ${name}`} aria-valuenow={Math.round(photo.progress * 100)} aria-valuemin={0} aria-valuemax={100}>
               <span className="text-[13px] font-semibold text-white tabular-nums">{Math.round(photo.progress * 100)}%</span>
-              <span className="absolute inset-x-4 bottom-4 h-1 overflow-hidden rounded-full bg-white/35">
+              <span className="absolute inset-x-3 bottom-3 h-1 sm:inset-x-4 sm:bottom-4 overflow-hidden rounded-full bg-white/35">
                 <motion.span className="block h-full origin-left rounded-full bg-white" animate={{ scaleX: photo.progress }} transition={{ duration: 0.2, ease: "linear" }} />
               </span>
             </div>
@@ -128,7 +128,7 @@ function Tile({ photo, onRemove, onRetry }: { photo: Photo; onRemove: () => void
           type="button"
           onClick={onRemove}
           aria-label={`Remove ${name}`}
-          className="absolute top-2 right-2 grid size-6 place-items-center rounded-full border-2 border-white bg-danger transition-transform active:scale-90"
+          className="absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full border-2 border-white bg-danger transition-transform after:absolute after:-inset-2 active:scale-90 sm:top-2 sm:right-2"
         >
           <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
@@ -187,7 +187,7 @@ export function PhotoField({ uploads }: { uploads: ReturnType<typeof usePhotoUpl
         </button>
       ) : (
         <>
-          <ul className="flex gap-2.5 pt-0.5" aria-labelledby="rs-photos-label">
+          <ul className="grid grid-cols-4 gap-2 pt-0.5 sm:gap-2.5" aria-labelledby="rs-photos-label">
             <AnimatePresence initial={false} mode="popLayout">
               {photos.map((p) => (
                 <Tile key={p.id} photo={p} onRemove={() => remove(p.id)} onRetry={() => retry(p.id)} />
@@ -197,10 +197,11 @@ export function PhotoField({ uploads }: { uploads: ReturnType<typeof usePhotoUpl
                   <button
                     type="button"
                     onClick={pick}
-                    className="flex size-[116px] flex-col items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-dashed border-outline bg-white transition-[border-color,background-color] hover:border-[#C9D5F7] hover:bg-[#FAFBFF] focus-visible:outline-2 focus-visible:outline-primary"
+                    aria-label="Add image"
+                    className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-dashed border-outline bg-white transition-[border-color,background-color] hover:border-[#C9D5F7] hover:bg-[#FAFBFF] focus-visible:outline-2 focus-visible:outline-primary"
                   >
                     <CloudIcon />
-                    <span className="text-[13px] leading-[18px] font-semibold text-ink">Add image</span>
+                    <span className="hidden text-[13px] leading-[18px] font-semibold text-ink sm:block">Add image</span>
                     <span className="text-xs leading-4 text-muted">
                       {photos.length} of {PHOTO_MAX}
                     </span>

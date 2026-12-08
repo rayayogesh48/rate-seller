@@ -21,3 +21,13 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
+
+/* Native-feeling taps: no grey flash, no double-tap zoom delay on controls. */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a,
+[role="radio"] {
+  touch-action: manipulation;
+}

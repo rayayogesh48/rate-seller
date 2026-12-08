@@ -7,9 +7,9 @@ import type { Rating } from "./types";
 
 const STAR = "M12 2.8l2.85 5.8 6.4.93-4.63 4.5 1.1 6.37L12 17.4l-5.72 3l1.1-6.37-4.63-4.5 6.4-.93z";
 
-export function StarIcon({ filled, size = 28 }: { filled: boolean; size?: number }) {
+export function StarIcon({ filled, size = 28, className }: { filled: boolean; size?: number; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+    <svg viewBox="0 0 24 24" width={size} height={size} className={className} aria-hidden="true">
       <path
         d={STAR}
         className="transition-[fill,stroke] duration-200"
@@ -48,7 +48,7 @@ export function StarRating({ value, preview, onChange, onPreview }: Props) {
   };
 
   return (
-    <div role="radiogroup" aria-label="Rating" className="flex gap-1.5" onMouseLeave={() => onPreview(0)} onKeyDown={onKeyDown}>
+    <div role="radiogroup" aria-label="Rating" className="flex gap-1 sm:gap-1.5" onMouseLeave={() => onPreview(0)} onKeyDown={onKeyDown}>
       {[1, 2, 3, 4, 5].map((n) => {
         const checked = value === n;
         const filled = n <= shown;
@@ -65,7 +65,7 @@ export function StarRating({ value, preview, onChange, onPreview }: Props) {
             tabIndex={checked || (value === 0 && n === 1) ? 0 : -1}
             onClick={() => onChange(n as Rating)}
             onMouseEnter={() => onPreview(n as Rating)}
-            className="grid size-14 place-items-center rounded-[14px] transition-transform duration-150 ease-out active:scale-[0.88] focus-visible:outline-2 focus-visible:outline-primary [@media(hover:hover)]:hover:-translate-y-0.5"
+            className="grid size-12 place-items-center sm:size-14 rounded-[14px] transition-transform duration-150 ease-out active:scale-[0.88] focus-visible:outline-2 focus-visible:outline-primary [@media(hover:hover)]:hover:-translate-y-0.5"
           >
             {/* Re-keying on the committed value replays the pop for every filled star on each pick. */}
             <motion.span
@@ -75,7 +75,7 @@ export function StarRating({ value, preview, onChange, onPreview }: Props) {
               animate={{ scale: 1, rotate: 0 }}
               transition={{ ...POP_SPRING, delay: (n - 1) * STAR_STAGGER }}
             >
-              <StarIcon filled={filled} size={44} />
+              <StarIcon filled={filled} size={44} className="size-10 sm:size-11" />
             </motion.span>
           </button>
         );

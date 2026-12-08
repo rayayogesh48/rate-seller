@@ -21,7 +21,7 @@ export function MessageField({ value, onChange }: { value: string; onChange: (va
         aria-describedby={countId}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Share details about product quality, packaging, or pickup…"
-        className="min-h-[88px] w-full resize-none rounded-xl border border-outline bg-white px-3 py-2.5 text-sm leading-5 text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-150 focus:border-primary focus:shadow-[0_0_0_3px_rgba(62,99,221,0.15)] focus:outline-none"
+        className="min-h-[88px] w-full resize-none rounded-xl border border-outline bg-white px-3 py-2.5 text-base leading-6 sm:text-sm sm:leading-5 text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-150 focus:border-primary focus:shadow-[0_0_0_3px_rgba(62,99,221,0.15)] focus:outline-none"
       />
     </div>
   );

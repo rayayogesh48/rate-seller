@@ -1,6 +1,6 @@
 # Rate seller dialog — developer handoff
 
-A "rate the store" dialog with a header and face that react to the rating, rating-aware tags, photo uploads, and a celebratory success state.
+A "rate the store" dialog (bottom sheet on phones) with a header and face that react to the rating, rating-aware tags, photo uploads, and a celebratory success state.
 
 - **Stack:** Next.js 16 (App Router) · React 19 · Motion 15 (`motion/react`) · Tailwind CSS 4 · TypeScript
 - **Design:** Figma › Playground › Review page › section **"Rate seller · Redesign — all states"** (12 states + components)
@@ -36,7 +36,8 @@ The dialog is client-only (`"use client"`). Copy `src/components/rate-seller/` p
 
 | File | What it does |
 | --- | --- |
-| `rate-seller-dialog.tsx` | Overlay, focus handling, form state, submit flow, footer |
+| `rate-seller-dialog.tsx` | Dialog or bottom-sheet shell, drag to dismiss, focus handling, form state, submit flow, footer |
+| `use-media-query.ts` | `useMediaQuery` (sheet breakpoint) and `useIsClient` |
 | `mood-header.tsx` | Gradient band (cross-fades per rating), waves, close button, face |
 | `face.tsx` | SVG face: mouth morphs, cheeks, happy eyes, sad brows |
 | `star-rating.tsx` | Radio group of 5 stars, hover preview, arrow keys, pop on pick |
@@ -46,6 +47,23 @@ The dialog is client-only (`"use client"`). Copy `src/components/rate-seller/` p
 | `success-view.tsx` | Rays, ring, confetti, check draw, posted review card |
 | `constants.ts` | Copy, gradients, mouth paths, tags, limits, motion values |
 | `types.ts` | `Seller`, `ReviewPayload`, `UploadPhoto`, `Photo` |
+
+## Dialog on desktop, bottom sheet on phones
+
+One component, two shells. Below 640px (Tailwind `sm`) it renders as a bottom sheet; from 640px up it's a centered dialog. Form state lives above the shell, so rotating a tablet or resizing the window keeps everything entered.
+
+| | Dialog (≥ 640px) | Bottom sheet (< 640px) |
+| --- | --- | --- |
+| Position | Centered, max 560px wide | Pinned to the bottom, full width, 24px top corners |
+| Height | Up to `100dvh − 80px`; body scrolls, footer pinned | Up to `100dvh − 12px`; body scrolls, footer pinned |
+| Enter | Fade + scale 0.96 → 1, 280ms ease-out | Slide up from `translateY(100%)`, 500ms `cubic-bezier(0.32,0.72,0,1)` |
+| Exit | Fade + scale 0.97, 150ms | Slide down, 300ms same curve |
+| Dismiss | Close, Cancel, Escape, backdrop | Same, plus **drag the coloured header down** |
+| Footer | Buttons hug their labels, right-aligned | Buttons share the width (Submit gets 2/3); padded above the home indicator |
+
+**Drag to dismiss.** Only the coloured header starts a drag (`useDragControls`, `dragListener={false}`), so the form below scrolls normally. The sheet follows the finger 1:1 going down and barely moves going up (`dragElastic { top: 0.04, bottom: 1 }`). Release closes it past **120px** or on a flick faster than **500px/s**; otherwise it springs back. A grab handle shows on phones only.
+
+**Phone details.** Stars are 48px targets (56px on desktop). Photos sit in a 4-column grid that scales with the width, the add tile drops its label, and the remove button's tap area extends 8px past its edge. The textarea uses 16px text so iOS doesn't zoom. `viewport-fit=cover` plus `env(safe-area-inset-bottom)` keeps the footer clear of the home bar. Tap highlight is off and buttons use `touch-action: manipulation`. The dialog renders through a portal on the client only, so the server render never guesses the screen size.
 
 ## States (match the Figma frames)
 
@@ -67,6 +85,8 @@ Rules: max 3 photos (extra files are ignored), JPG/PNG, 5 MB each, 360-character
 | Element | Animation | Values |
 | --- | --- | --- |
 | Dialog in / out | opacity + scale 0.96 → 1, y 8 → 0 | 280ms `cubic-bezier(.23,1,.32,1)`; exit 150ms |
+| Sheet in / out | `translateY(100%)` → 0 | 500ms in, 300ms out, `cubic-bezier(.32,.72,0,1)` |
+| Sheet drag | follows finger, springs back or closes | close at 120px or 500px/s |
 | Header band | cross-fade between 6 gradient layers | 360ms ease-out |
 | Face mouth | path morph (all paths share `M … Q …`) | 320ms ease-out |
 | Cheeks / brows / eyes | opacity | 150–300ms |

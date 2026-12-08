@@ -11,7 +11,7 @@ const morph = { duration: 0.32, ease: [0.23, 1, 0.32, 1] } as const;
  * The reactive face. Mouth morphs between ratings, cheeks fade in at 4+,
  * eyes close into smiles at 5, brows drop at 1. `celebrate` adds the tongue.
  */
-export function Face({ mood, size = 92, celebrate = false }: { mood: Rating; size?: number; celebrate?: boolean }) {
+export function Face({ mood, size = 92, celebrate = false }: { mood: Rating; size?: number | string; celebrate?: boolean }) {
   const happy = mood === 5;
   return (
     <svg viewBox="0 0 96 96" width={size} height={size} aria-hidden="true">
